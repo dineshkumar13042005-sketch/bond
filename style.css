@@ -1,0 +1,487 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #08070a;
+  --surface: #16121a;
+  --surface-raised: #1f1a24;
+  --hairline: #2f2833;
+  --ink: #f5efe9;
+  --muted: #9c93a0;
+  --accent: #ea3a52;      /* crimson — the raw, emotional signal */
+  --accent-soft: #ea3a5233;
+  --accent-dim: #7a2530;
+  --accent-2: #ecac57;    /* warm amber — analog tape warmth */
+  --radius: 12px;
+  --max-w: 900px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* film-grain overlay across the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-dim);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------
+   Layout shell
+   --------------------------------------------------------- */
+
+nav {
+  display: block;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 48px 0 64px;
+  counter-reset: track;
+  position: relative;
+}
+
+/* ---------------------------------------------------------
+   Hero
+   --------------------------------------------------------- */
+
+.head {
+  position: relative;
+  padding: 110px 0 84px;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* drifting glow orbs behind the wordmark */
+.head::after {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -2;
+  background:
+    radial-gradient(340px 340px at 20% 30%, var(--accent-soft), transparent 70%),
+    radial-gradient(280px 280px at 80% 60%, #ecac5726, transparent 70%),
+    radial-gradient(500px 260px at 50% 0%, #ea3a521f, transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(2%, -4%, 0) scale(1.08); }
+}
+
+/* equalizer bar strip at the base of the hero */
+.head::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 22px 0;
+  height: 72px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--accent-dim) 0 3px,
+    transparent 3px 10px
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+  opacity: 0.55;
+  animation: eq 2.2s ease-in-out infinite;
+  transform-origin: bottom;
+  z-index: -1;
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.head h1 {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: clamp(4.8rem, 17vw, 9.5rem);
+  letter-spacing: 0.01em;
+  line-height: 0.82;
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ffffff 0%, var(--ink) 45%, var(--accent) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 70px var(--accent-soft));
+  position: relative;
+  animation: rise 0.9s var(--ease) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: drop-shadow(0 0 0 transparent); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.head p {
+  margin: 20px 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.head p::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-soft);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 var(--accent-soft); }
+  70%  { box-shadow: 0 0 0 9px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---------------------------------------------------------
+   Mixtape ticker — signature scrolling strip
+   --------------------------------------------------------- */
+
+.content::before {
+  content: "NEW MUSIC • ON REPEAT • WRITTEN, PRODUCED, LIVED • NEW MUSIC • ON REPEAT • WRITTEN, PRODUCED, LIVED • ";
+  display: block;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  opacity: 0.7;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 12px 0;
+  margin: 0 -24px 28px;
+  padding-left: 24px;
+  overflow: hidden;
+  animation: ticker 22s linear infinite;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------------------------------------------------------
+   Track list
+   --------------------------------------------------------- */
+
+.song-card {
+  counter-increment: track;
+  display: grid;
+  grid-template-columns: 28px 64px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius);
+  padding: 16px 22px 16px 18px;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease),
+              transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transform-style: preserve-3d;
+  perspective: 800px;
+  will-change: transform;
+}
+
+.song-card::before {
+  content: counter(track, decimal-leading-zero);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  justify-self: start;
+  transition: color 0.25s var(--ease);
+}
+
+.song-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: grayscale(85%) contrast(1.05) brightness(0.9);
+  transition: filter 0.35s var(--ease), transform 0.35s var(--ease);
+  background: var(--surface-raised);
+}
+
+.song-card a {
+  justify-self: end;
+  text-decoration: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 10px 20px;
+  white-space: nowrap;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease),
+              color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.song-card:hover,
+.song-card:focus-within {
+  border-left-color: var(--accent);
+  background: var(--surface-raised);
+  transform: translateX(6px) rotateX(1.5deg) rotateY(-1.5deg);
+  box-shadow: 0 18px 40px -20px rgba(234, 58, 82, 0.45);
+}
+
+.song-card:hover::before,
+.song-card:focus-within::before {
+  color: var(--accent-2);
+}
+
+.song-card:hover img,
+.song-card:focus-within img {
+  filter: grayscale(0%) contrast(1.05) brightness(1);
+  transform: scale(1.06);
+}
+
+.song-card:hover a,
+.song-card:focus-within a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 24px -10px rgba(234, 58, 82, 0.7);
+}
+
+.song-card a:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------
+   About
+   --------------------------------------------------------- */
+
+.about {
+  margin-top: 44px;
+  padding: 44px 36px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--accent-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: "\201C";
+  position: absolute;
+  top: -40px;
+  right: 24px;
+  font-family: 'Anton', sans-serif;
+  font-size: 12rem;
+  line-height: 1;
+  color: var(--surface-raised);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about h2 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0 0 18px;
+  position: relative;
+}
+
+.about p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  white-space: pre-line;
+  position: relative;
+}
+
+.about p::first-letter {
+  font-family: 'Anton', sans-serif;
+  font-size: 3.6rem;
+  float: left;
+  line-height: 0.8;
+  padding: 6px 12px 0 0;
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------
+   Contact
+   --------------------------------------------------------- */
+
+.contact {
+  margin-top: 44px;
+  padding: 36px 0 12px;
+  text-align: center;
+  border-top: 1px solid var(--hairline);
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 12px 24px;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+              box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.contact a::before {
+  content: "\2709";
+  color: var(--accent);
+}
+
+.contact a:hover,
+.contact a:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px -14px rgba(234, 58, 82, 0.6);
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 560px) {
+  .head {
+    padding: 72px 0 52px;
+  }
+
+  .content::before {
+    font-size: 0.62rem;
+  }
+
+  .song-card {
+    grid-template-columns: 20px 48px 1fr;
+    row-gap: 12px;
+  }
+
+  .song-card a {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .about {
+    padding: 32px 22px;
+  }
+
+  .about::before {
+    font-size: 8rem;
+    top: -20px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Motion preference
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .head::before,
+  .head::after,
+  .head h1,
+  .head p::before,
+  .content::before {
+    animation: none;
+  }
+
+  .head::before {
+    transform: scaleY(0.7);
+  }
+
+  .song-card,
+  .song-card img,
+  .song-card a {
+    transition: none;
+  }
+}
